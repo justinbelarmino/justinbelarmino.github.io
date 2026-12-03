@@ -31,3 +31,20 @@ if (contactForm) {
     }, 3000);
   });
 }
+
+// Academic project QR codes
+const qrModal = document.getElementById('qrModal');
+if (qrModal) {
+  qrModal.addEventListener('show.bs.modal', function(event) {
+    const button = event.relatedTarget;
+    const title = button.getAttribute('data-title');
+    const link = button.getAttribute('data-link');
+    const qrImage = qrModal.querySelector('#qrModalImage');
+    const qrLink = qrModal.querySelector('#qrModalLink');
+
+    qrModal.querySelector('#qrModalLabel').textContent = title;
+    qrImage.src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(link);
+    qrImage.alt = 'QR code for ' + title;
+    qrLink.href = link;
+  });
+}

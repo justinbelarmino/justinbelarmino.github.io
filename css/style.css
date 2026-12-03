@@ -205,6 +205,24 @@ section { padding: 6rem 0; border-top: 1px solid var(--border); }
   text-decoration: none; transition: color 0.2s;
 }
 .project-link:hover { color: var(--light-grey); }
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.project-actions .btn-dark {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+}
+.project-actions .btn-dark:hover,
+.project-actions .btn-dark:focus {
+  background: var(--white);
+  color: var(--black);
+}
 
 /* RESPONSIVE ADJUSTMENTS */
 @media (max-width: 767px) {
